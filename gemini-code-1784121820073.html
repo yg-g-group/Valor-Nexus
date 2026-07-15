@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valor Nexus // Adelaide Trade Dispatch</title>
+  <style>
+    /* --- COLOR ARCHITECTURE (Dark Technical Aesthetic) --- */
+    :root {
+      --bg-primary: #0a0c10;       /* Dark charcoal canvas */
+      --bg-secondary: #12161f;     /* Deep slate for panels and cards */
+      --text-primary: #f0f4f8;     /* High-contrast off-white */
+      --text-secondary: #8a99ad;   /* Technical labels and muted text */
+      --accent-red: #ff4747;       /* Crimson indicator light */
+      --accent-green: #00ff66;     /* Active system status */
+      --border-color: #232a36;     /* Structured grid borders */
+      --font-mono: 'Courier New', Courier, monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* --- RESET & BASE STYLES --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      padding-bottom: 80px;
+    }
+    a {
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    /* --- LAYOUT CONTAINERS --- */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* --- NAVIGATION --- */
+    nav {
+      border-bottom: 1px solid var(--border-color);
+      background-color: rgba(10, 12, 16, 0.9);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+    .logo {
+      font-family: var(--font-mono);
+      font-weight: bold;
+      font-size: 1.2rem;
+      letter-spacing: -0.5px;
+    }
+    .logo-accent {
+      color: var(--accent-red);
+    }
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      margin-left: 24px;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      padding: 100px 0 60px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .metadata {
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent-red);
+      border-radius: 50px;
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 0.3; }
+      50% { opacity: 1; }
+      100% { opacity: 0.3; }
+    }
+    h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 24px;
+      max-width: 800px;
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--accent-red);
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      max-width: 650px;
+      margin-bottom: 32px;
+    }
+    .btn {
+      display: inline-block;
+      background-color: var(--text-primary);
+      color: var(--bg-primary);
+      padding: 14px 28px;
+      font-weight: 600;
+      border-radius: 4px;
+      font-size: 1rem;
+      transition: transform 0.1s ease, background-color 0.2s ease;
+    }
+    .btn:hover {
+      background-color: #e0e6ed;
+      transform: translateY(-1px);
+    }
+
+    /* --- LIVE ROUTING CONSOLE (Interactivity Hook) --- */
+    .console-panel {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 24px;
+      margin-top: 40px;
+      font-family: var(--font-mono);
+    }
+    .console-header {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .console-status {
+      color: var(--accent-green);
+    }
+    .console-row {
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+    .console-row strong {
+      color: var(--accent-red);
+    }
+
+    /* --- SPLIT PROBLEM/SOLUTION GRID --- */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    @media (max-width: 768px) {
+      .split-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+    .grid-block {
+      display: flex;
+      flex-direction: column;
+    }
+    .block-num {
+      font-family: var(--font-mono);
+      color: var(--accent-red);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+    .grid-block p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    /* --- DISPATCH JOURNAL --- */
+    .journal {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .journal-header {
+      margin-bottom: 48px;
+    }
+    .journal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 768px) {
+      .journal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .journal-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-meta {
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      margin-bottom: 16px;
+    }
+    .journal-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .journal-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+    .read-link {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--text-primary);
+      align-self: flex-start;
+    }
+
+    /* --- WAITLIST SECTION --- */
+    .waitlist-section {
+      padding: 100px 0;
+      text-align: center;
+    }
+    .waitlist-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+    .waitlist-section .subtitle {
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 48px auto;
+      font-size: 1.1rem;
+    }
+    .form-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 40px 32px;
+      text-align: left;
+    }
+    .form-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 24px;
+      font-family: var(--font-mono);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    input, select {
+      width: 100%;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 12px 16px;
+      border-radius: 4px;
+      font-size: 1rem;
+      font-family: var(--font-sans);
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--text-secondary);
+    }
+    .btn-submit {
+      width: 100%;
+      background-color: var(--accent-red);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+    .btn-submit:hover {
+      background-color: #e03d3d;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-container">
+      <div class="logo">
+        VALOR <span class="logo-accent">NEXUS</span> // ADL
+      </div>
+      <div class="nav-links">
+        <a href="#approach">Logic</a>
+        <a href="#journal">Journal</a>
+        <a href="#network">Join Waitlist</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    
+    <section class="hero" id="top">
+      <div class="metadata">
+        <span class="pulse-dot"></span> LOC / 34.9285° S, 138.6007° E — ADELAIDE METRO
+      </div>
+      <h1>Connecting customers with Adelaide tradies—<em>instantly.</em></h1>
+      <p>We are engineering a faster, zero-middleman dispatch network for on-demand local plumbing and electrical callouts. No lead auctions. No bidding runaround.</p>
+      <a href="#network" class="btn">Join Adelaide Waitlist</a>
+
+      <div class="console-panel">
+        <div class="console-header">
+          <span>CONSOLE: ADELAIDE_DISPATCH_MONITOR</span>
+          <span class="console-status">// ACTIVE_STATUS</span>
+        </div>
+        <div class="console-row"><strong>08:42 AM:</strong> [POSTCODE_5062] Urgent hot water system leak detected.</div>
+        <div class="console-row"><strong>MATCHING:</strong> Scanning nearest registered zone providers...</div>
+        <div class="console-row"><strong>ROUTED:</strong> Job locked to 1 available local professional (4.2 km away).</div>
+        <div class="console-row" style="color: var(--text-secondary); margin-top: 15px;">SYSTEM ID: VN-ADL-05062</div>
+      </div>
+    </section>
+
+    <section class="split-grid" id="approach">
+      <div class="grid-block">
+        <div class="block-num">01 / THE CRISIS</div>
+        <h2>Why does emergency help in Adelaide take so long?</h2>
+        <p>When an emergency plumbing issue or a safety-switch failure occurs outside business hours, Adelaide homeowners get stuck leaving endless voicemails, playing phone tag, and explaining the issue to multiple companies just to get a call back.</p>
+      </div>
+      <div class="grid-block">
+        <div class="block-num">02 / THE INTERCEPT</div>
+        <h2>The Zero-Bidding Matching Protocol</h2>
+        <p>Valor Nexus bypasses the standard directory runaround. We do not broadcast or sell consumer phone numbers to multiple competitors. One incoming emergency triggers one clean matching protocol, immediately routing the job directly to the nearest available specialist.</p>
+      </div>
+    </section>
+
+    <section class="journal" id="journal">
+      <div class="journal-header">
+        <div class="block-num">03 / DISPATCH JOURNAL</div>
+        <h2>Field notes for a better service economy.</h2>
+      </div>
+      <div class="journal-grid">
+        <div class="journal-card">
+          <div>
+            <div class="card-meta">01 // ANALYSIS</div>
+            <h3>Why Finding an Emergency Tradie is Broken</h3>
+            <p>A deep look at the fragmented customer journey between discovering a burst pipe and finding someone actually available to fix it.</p>
+          </div>
+          <a href="#network" class="read-link">Read analysis</a>
+        </div>
+        <div class="journal-card">
+          <div>
+            <div class="card-meta">02 // OPERATIONS</div>
+            <h3>The Hidden Cost of Missed Calls</h3>
+            <p>What unanswered mobile phones mean for hard-working contractors, stranded customers, and urgent local work flow.</p>
+          </div>
+          <a href="#network" class="read-link">Read analysis</a>
+        </div>
+        <div class="journal-card">
+          <div>
+            <div class="card-meta">03 // SYSTEMS</div>
+            <h3>Why Emergencies Aren't Marketplaces</h3>
+            <p>Urgency changes the math. During immediate time-sensitive utility failures, direct coordination matters far more than bidding wars.</p>
+          </div>
+          <a href="#network" class="read-link">Read analysis</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="waitlist-section" id="network">
+      <h2>Securing the Adelaide Founding Network</h2>
+      <p class="subtitle">To prevent area saturation and guarantee high-margin job volumes for our partners, we are strictly limiting our launch roster to 3 exclusive contractors per Adelaide postcode.</p>
+      
+      <div class="form-card">
+        <h3>Adelaide Contractor Waitlist</h3>
+        <form>
+          <div class="form-group">
+            <label>Primary Trade</label>
+            <select name="trade" required>
+              <option value="plumbing">Plumbing & Gas</option>
+              <option value="electrical">Electrical</option>
+              <option value="hvac">Heating & Cooling</option>
+              <option value="other">Other Specialist</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Primary Postcode / Target Zone</label>
+            <input type="text" placeholder="e.g. 5062" required>
+          </div>
+          <div class="form-group">
+            <label>Business Email Address</label>
+            <input type="email" placeholder="name@yourbusiness.com.au" required>
+          </div>
+          <button type="submit" class="btn btn-submit">Secure Postcode Spot</button>
+        </form>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>
